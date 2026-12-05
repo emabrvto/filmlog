@@ -47,6 +47,7 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - 2026-12-05: numero del frame "tagliato" come sulle scatole (esce a destra e sul fondo; Ema lo ha chiesto). Colore caldo solo per numero del frame e tasto Shot; etichette in rosso piccolo. Modalità notte rosso su nero. Lente con 2 opzioni: un tap la cambia.
 
 - 2026-12-05: Ema pensa di vendere FilmLog in futuro (App Store). Per ora resta uso personale e il piano non cambia, ma le scelte devono restare compatibili con un prodotto: attrezzatura solo come dati (poi modificabile dall'utente), JS senza dipendenze dal browser che impediscano un involucro nativo (Capacitor), nessun marchio o logo Contax/Zeiss nell'interfaccia (i nomi delle lenti sono dati dell'utente), solo font con licenza OFL o commerciale. Niente lavoro per lo Store finché Ema non lo chiede.
+- 2026-12-05: il prodotto in vendita sarà solo iPhone (niente app Mac): l'iPhone creerà file .xmp accanto alle scansioni. Per la versione personale resta lo script Mac che scrive dentro i file. In tappa 4 provare anche se Capture One legge lente/diaframma/ISO da un .xmp accanto a una TIFF (non verificato).
 
 ## Dove vive il codice
 GitHub privato `emabrvto/filmlog`, branch `main`. Copia dei file anche in `/mnt/project-files/filmlog/`.
