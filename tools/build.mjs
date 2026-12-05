@@ -7,7 +7,7 @@ const root = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'app'), dist, { recursive: true });
-fs.copyFileSync(path.join(root, 'shared/gear.js'), path.join(dist, 'gear.js'));
+for (const f of fs.readdirSync(path.join(root, 'shared'))) fs.copyFileSync(path.join(root, 'shared', f), path.join(dist, f));
 fs.copyFileSync(path.join(root, 'schema/gear.json'), path.join(dist, 'gear.json'));
 
 const files = [];

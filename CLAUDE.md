@@ -26,6 +26,8 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - `tools/check-roll.mjs`: valida un rullo (struttura + regole attrezzatura).
 - `SCHEMA.md`: spiegazione in italiano dello schema e mappa campi → tag EXIF/XMP.
 - `app/`: PWA del logger (HTML/CSS/JS senza framework). Font inclusi: Didact Gothic (numeri a contorno), Jost (testo), entrambi OFL.
+  - `main.js` avvio e navigazione (#/, #/new, #/roll/<id>, #/shoot/<id>); `shoot.js` schermata di scatto; `rolls.js` lista, nuovo rullo, scheda rullo, correzione frame, export e backup; `gps.js` GPS acceso solo durante lo scatto; `store.js` archivio (IndexedDB per i rulli, localStorage per preferenze e bozze); `util.js`.
+- `shared/roll.js`: regole sui rulli (id, eredità tra frame, sviluppo suggerito, backup e ripristino). Copiato in `dist/` insieme a `shared/gear.js`.
 - `tools/build.mjs`: crea `dist/` (app + `shared/gear.js` + `schema/gear.json`, service worker con versione). Vercel pubblica `dist/` (vedi `vercel.json`).
 
 ## Comandi
@@ -34,6 +36,7 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - `node tools/check-roll.mjs <rullo.json>`: valida un rullo qualsiasi
 - `npm test`: test di schema e regole
 - `npm run serve`: build + server locale su http://localhost:5173
+- `node tests/e2e.mjs`: prova completa nel browser (serve Chrome e playwright-core; vedi il file)
 
 ## Decisioni
 - 2026-12-05: frame `n` da 0 a 99 (0 e 37+ ammessi). Compensazione salvata in terzi interi (`evThirds`). Data/ora sempre ISO 8601 con fuso.
@@ -48,6 +51,9 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 
 - 2026-12-05: Ema pensa di vendere FilmLog in futuro (App Store). Per ora resta uso personale e il piano non cambia, ma le scelte devono restare compatibili con un prodotto: attrezzatura solo come dati (poi modificabile dall'utente), JS senza dipendenze dal browser che impediscano un involucro nativo (Capacitor), nessun marchio o logo Contax/Zeiss nell'interfaccia (i nomi delle lenti sono dati dell'utente), solo font con licenza OFL o commerciale. Niente lavoro per lo Store finché Ema non lo chiede.
 - 2026-12-05: il prodotto in vendita sarà solo iPhone (niente app Mac): l'iPhone creerà file .xmp accanto alle scansioni. Per la versione personale resta lo script Mac che scrive dentro i file. In tappa 4 provare anche se Capture One legge lente/diaframma/ISO da un .xmp accanto a una TIFF (non verificato).
+
+- 2026-12-05: tempi manuali G2 = 4 s – 1/4000 a stop interi + B + X (manuale Kyocera); 16 s solo in AE. Il brief diceva 16 s anche in manuale: corretto.
+- 2026-12-05: nessuna emoji nell'interfaccia (su iPhone sono a colori e rompono il monocromo).
 
 ## Dove vive il codice
 GitHub privato `emabrvto/filmlog`, branch `main`. Copia dei file anche in `/mnt/project-files/filmlog/`.
