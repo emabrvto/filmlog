@@ -1,0 +1,133 @@
+/* FilmLog — schermata di scatto.
+   Riferimento: packaging Contax/Zeiss anni '80-'90. Blu notte, numeri a contorno
+   in tre linee (rosso, arancio, giallo), sans geometrica spaziata, dettagli rossi.
+   Il colore caldo è riservato a due cose: il numero del frame e il tasto Shot. */
+
+@font-face { font-family: "Didact"; src: url(fonts/didact-gothic-400.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Jost"; src: url(fonts/jost-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jost"; src: url(fonts/jost-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Jost"; src: url(fonts/jost-600.woff2) format("woff2"); font-weight: 600; }
+
+:root {
+  --bg: #121a38;          /* blu notte del packaging */
+  --bg-2: #18224a;        /* superfici, appena più chiare */
+  --line: #2b3766;        /* filetti */
+  --ink: #f4f1ea;         /* bianco carta, valori */
+  --mute: #9a9ca6;        /* grigio argento, etichette secondarie */
+  --red: #e2342b;         /* dettagli, etichette, avvisi */
+  --orange: #f08a1c;
+  --yellow: #f6c945;
+  --shot-ink: #121a38;
+  --num-fill: var(--bg);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+/* Notte: nero e rosso scuro, per non perdere l'adattamento al buio. */
+.night-mode {
+  --bg: #000; --bg-2: #0b0404; --line: #2a0c0a;
+  --ink: #c7362b; --mute: #6e1f19; --red: #c7362b;
+  --orange: #6e1a13; --yellow: #a32a20; --shot-ink: #000;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+body { font-family: "Jost", "Futura", "Avenir Next", system-ui, sans-serif; overscroll-behavior: none; -webkit-user-select: none; user-select: none; transition: background .3s; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+
+.shoot {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(150px, 1fr) auto auto auto auto;
+  padding: calc(var(--safe-t) + 10px) 18px calc(var(--safe-b) + 14px);
+  gap: 10px;
+  max-width: 520px; margin: 0 auto;
+}
+
+/* Testata: rullo e GPS, piccolo maiuscolo spaziato come le diciture delle scatole. */
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 36px; }
+.roll { text-align: left; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); line-height: 1.35; }
+.roll b { color: var(--ink); font-weight: 600; }
+.top-right { display: flex; align-items: center; gap: 14px; }
+.gps { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.gps::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mute); }
+.gps.ok::before { background: var(--yellow); }
+.gps.warn { color: var(--red); }
+.gps.warn::before { background: var(--red); }
+.night { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: var(--mute); font-size: 16px; }
+
+/* Numero del frame: il protagonista. */
+.hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; overflow: hidden; }
+.num { width: 100%; height: 100%; max-height: 330px; overflow: visible; pointer-events: none; }
+.num text { font-family: "Didact", "Futura", sans-serif; font-size: 330px; letter-spacing: -10px; }
+.num .l1 { fill: none; stroke: var(--red); stroke-width: 12; stroke-linejoin: round; }
+.num .l2 { fill: none; stroke: var(--orange); stroke-width: 8; stroke-linejoin: round; }
+.num .l3 { fill: none; stroke: var(--yellow); stroke-width: 3.6; stroke-linejoin: round; }
+.num .l4 { fill: var(--num-fill); }
+.num.bump { animation: bump .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes bump { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+.of { position: absolute; right: 0; bottom: 44px; font-size: 13px; letter-spacing: .2em; color: var(--mute); text-transform: uppercase; text-align: right; }
+.of b { display: block; font-size: 30px; letter-spacing: .02em; color: var(--ink); font-weight: 500; }
+.prev { font-size: 13px; letter-spacing: .12em; color: var(--mute); border-top: 1px solid var(--line); padding-top: 8px; display: flex; gap: 14px; white-space: nowrap; overflow: hidden; }
+.prev b { color: var(--ink); font-weight: 500; }
+
+/* Lente: come "Carl Zeiss 21mm F2.8" sulla scatola, grigio + bianco. */
+.lens { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; text-align: left; padding: 6px 0; min-height: 48px; }
+.lens .maker { font-size: 19px; color: var(--mute); font-weight: 500; letter-spacing: .01em; }
+.lens .model { font-size: 24px; font-weight: 600; letter-spacing: .01em; }
+.lens .swap { margin-left: auto; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+
+/* Parametri: un tap ciascuno. Etichetta rossa piccola, valore grande. */
+.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.tile { grid-column: span 2; background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 8px; min-height: 74px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; transition: border-color .15s; }
+.tile.big { grid-column: span 3; min-height: 104px; }
+.tile .k { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 500; }
+.tile .v { font-size: 28px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile.big .v { font-size: 46px; font-weight: 400; letter-spacing: -.01em; }
+.tile .v small { font-size: .45em; color: var(--mute); margin-right: 2px; font-weight: 500; letter-spacing: .05em; }
+.tile.off .v { color: var(--mute); }
+.tile.fixed { opacity: .55; }
+.tile:active, .lens:active, .aux button:active { border-color: var(--ink); opacity: .8; }
+.tile.changed { border-color: var(--mute); }
+
+.aux { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.aux button { min-height: 46px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); border-right: 1px solid var(--line); }
+.aux button:last-child { border-right: 0; }
+.aux button.on { color: var(--ink); }
+
+/* Tasto principale: l'unico pieno, nella zona del pollice. */
+.shot { min-height: 86px; border-radius: 6px; background: linear-gradient(180deg, var(--yellow) 0, var(--orange) 100%); color: var(--shot-ink); display: flex; align-items: center; justify-content: space-between; padding: 0 26px; box-shadow: 0 0 0 1px var(--red) inset; transition: transform .08s; }
+.shot:active { transform: scale(.985); }
+.shot-label { font-size: 26px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; }
+.shot-next { font-size: 15px; letter-spacing: .14em; font-weight: 500; }
+
+/* Pannello di scelta dal basso. */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 520px; margin: 0 auto; background: var(--bg); border-top: 1px solid var(--line); padding: 14px 18px calc(var(--safe-b) + 18px); animation: up .2s ease-out; }
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sheet-title { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+.sheet-close { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); padding: 8px 0 8px 16px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.opt { min-height: 62px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); font-size: 24px; font-variant-numeric: tabular-nums; }
+.opt small { font-size: 12px; color: var(--mute); margin-right: 2px; }
+.opt.sel { border: 2px solid var(--orange); }
+.opt.wide { grid-column: 1 / -1; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.hint { margin-top: 12px; font-size: 12px; color: var(--mute); letter-spacing: .04em; }
+.range { width: 100%; margin: 18px 0 6px; accent-color: var(--orange); height: 36px; }
+.range-val { font-size: 44px; text-align: center; }
+textarea.note { width: 100%; min-height: 96px; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 12px; font: 18px "Jost", sans-serif; -webkit-user-select: text; user-select: text; }
+.done { margin-top: 10px; width: 100%; min-height: 56px; border: 1px solid var(--ink); border-radius: 4px; letter-spacing: .22em; text-transform: uppercase; font-size: 13px; }
+
+.toast { position: fixed; left: 18px; right: 18px; bottom: calc(var(--safe-b) + 112px); max-width: 484px; margin: 0 auto; background: var(--ink); color: var(--bg); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; padding: 0 0 0 16px; font-size: 14px; letter-spacing: .06em; animation: up .2s ease-out; }
+.toast button { color: var(--red); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; padding: 16px; }
+
+.night-mode .toast { background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); }
+
+[hidden] { display: none !important; }
+
+@media (max-height: 700px) {
+  .tile.big { min-height: 88px; } .tile.big .v { font-size: 40px; }
+  .tile { min-height: 64px; } .shot { min-height: 74px; }
+}

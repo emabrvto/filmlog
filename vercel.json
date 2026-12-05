@@ -1,0 +1,9 @@
+{
+  "buildCommand": "node tools/build.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "true",
+  "framework": null,
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
