@@ -1,0 +1,44 @@
+# FilmLog
+
+Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
+1. **Logger**: PWA su iPhone per annotare ogni scatto. Offline, dati solo sul telefono.
+2. **Writer**: CLI sul Mac `filmlog write <cartella> --roll <file.json>` che scrive EXIF/XMP con exiftool, per un catalogo Capture One cercabile.
+
+## Come lavorare con Ema
+- Rispondere in italiano. Ema è creative director, non sviluppatore: scelte tecniche in due righe, sempre "cosa provare e come".
+- Ordine delle tappe: 1 schema, 2 logger, 3 writer, 4 verifica in Capture One. Fermarsi a fine tappa.
+- Mostrare la schermata di scatto e aspettare l'ok prima del resto del logger.
+- Chiedere prima di installare software di sistema (exiftool) e chiedere la cartella di scansioni reale prima del writer.
+- Se qualcosa non è verificato, dirlo. Se un requisito è una cattiva idea, dirlo e proporre l'alternativa.
+- Git: un commit per ogni passo funzionante.
+
+## Vincoli di prodotto
+- Registrare un frame: massimo 3 tap e 3 secondi. Ogni frame eredita dal precedente.
+- Interfaccia: tipografica, monocromatica, tema scuro, numeri grandi, tasti ampi, niente librerie di componenti.
+- Attrezzatura = dati (`schema/gear.json`), mai codice.
+- Writer: i pixel non si toccano. Solo metadati, 16 bit e ICC preservati, backup dei metadati, comando di annullamento, `--dry-run`.
+
+## Struttura
+- `schema/gear.json`: catalogo attrezzatura e scale diaframmi.
+- `schema/roll.schema.json`: JSON Schema del rullo (versione 1). Cambi incompatibili → `schemaVersion` 2 + migrazione.
+- `schema/examples/`: rulli di esempio.
+- `shared/gear.js`: regole su lenti e diaframmi (apertura massima interpolata in stop, valori ammessi). Il writer Python dovrà replicarle: tenere i test allineati.
+- `tools/check-roll.mjs`: valida un rullo (struttura + regole attrezzatura).
+- `SCHEMA.md`: spiegazione in italiano dello schema e mappa campi → tag EXIF/XMP.
+
+## Comandi
+- `npm install` (solo strumenti di sviluppo: ajv)
+- `npm run check`: valida i rulli di esempio
+- `node tools/check-roll.mjs <rullo.json>`: valida un rullo qualsiasi
+- `npm test`: test di schema e regole
+
+## Decisioni
+- 2026-12-05: frame `n` da 0 a 99 (0 e 37+ ammessi). Compensazione salvata in terzi interi (`evThirds`). Data/ora sempre ISO 8601 con fuso.
+- 2026-12-05: il rullo copia nomi di corpo e lente dal catalogo, per restare leggibile da solo.
+- 2026-12-05: GPS con `gpsStatus` (ok/stale/missing). Il logger terrà il GPS acceso e userà l'ultima posizione buona, senza mai bloccare il salvataggio.
+- 2026-12-05: writer senza copie dei TIFF (troppo pesanti). Backup dei metadati e verifica che l'impronta dei pixel resti identica.
+- 2026-12-05: rinomina solo prima dell'import in Capture One (dopo romperebbe i collegamenti).
+- Diaframmi a mezzi stop per entrambe le lenti: **da confermare con Ema**.
+
+## Dove vive il codice
+Repository git locale nel workspace del progetto, con copia in `/mnt/project-files/filmlog/`. Il remoto GitHub privato non è ancora creato: da qui non è stato possibile crearlo.

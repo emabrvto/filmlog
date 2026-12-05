@@ -1,0 +1,67 @@
+{
+  "schema": "filmlog.roll",
+  "schemaVersion": 1,
+  "id": "2026-12-R03",
+  "status": "closed",
+  "createdAt": "2026-12-05T09:40:12+01:00",
+  "updatedAt": "2026-12-06T18:02:44+01:00",
+  "camera": { "bodyId": "contax-g2", "make": "Contax", "model": "G2" },
+  "film": { "name": "Kodak Portra 400", "iso": 400, "process": "C-41", "exposures": 36 },
+  "ei": 800,
+  "loadedAt": "2026-12-05T09:40:12+01:00",
+  "finishedAt": "2026-12-06T18:02:44+01:00",
+  "lab": "Laboratorio di esempio",
+  "development": { "mode": "push", "stops": 1 },
+  "notes": "Rullo di esempio: tirato a 800, push +1.",
+  "frames": [
+    {
+      "n": 0, "status": "burned",
+      "lens": { "id": "planar-35-f2", "model": "Carl Zeiss Planar T* 2/35" },
+      "focal": 35, "fNumber": 8, "shutter": "AE", "evThirds": 0, "flash": false,
+      "takenAt": "2026-12-05T09:41:02+01:00",
+      "gps": { "lat": 45.46421, "lon": 9.19039, "alt": 122, "accuracy": 8, "fixAt": "2026-12-05T09:40:58+01:00" },
+      "gpsStatus": "ok", "place": null, "note": "Caricamento", "editedAt": null
+    },
+    {
+      "n": 1, "status": "ok",
+      "lens": { "id": "planar-35-f2", "model": "Carl Zeiss Planar T* 2/35" },
+      "focal": 35, "fNumber": 5.6, "shutter": "1/250", "evThirds": 0, "flash": false,
+      "takenAt": "2026-12-05T10:12:03+01:00",
+      "gps": { "lat": 45.46413, "lon": 9.18951, "alt": 121, "accuracy": 6, "fixAt": "2026-12-05T10:12:01+01:00" },
+      "gpsStatus": "ok", "place": "Piazza del Duomo", "note": null, "editedAt": null
+    },
+    {
+      "n": 2, "status": "ok",
+      "lens": { "id": "planar-35-f2", "model": "Carl Zeiss Planar T* 2/35" },
+      "focal": 35, "fNumber": 2, "shutter": "AE", "evThirds": -2, "flash": false,
+      "takenAt": "2026-12-05T10:14:40+01:00",
+      "gps": { "lat": 45.46402, "lon": 9.18977, "alt": null, "accuracy": 15, "fixAt": "2026-12-05T10:14:31+01:00" },
+      "gpsStatus": "ok", "place": "Piazza del Duomo", "note": "Controluce", "editedAt": null
+    },
+    {
+      "n": 3, "status": "ok",
+      "lens": { "id": "vario-sonnar-35-70", "model": "Carl Zeiss Vario-Sonnar T* 3.5-5.6/35-70" },
+      "focal": 50, "fNumber": 4.3, "shutter": "1/60", "evThirds": 0, "flash": false,
+      "takenAt": "2026-12-05T16:51:19+01:00",
+      "gps": { "lat": 45.47201, "lon": 9.17952, "alt": 125, "accuracy": 210, "fixAt": "2026-12-05T16:47:02+01:00" },
+      "gpsStatus": "stale", "place": null, "note": null,
+      "editedAt": "2026-12-05T16:53:00+01:00"
+    },
+    {
+      "n": 4, "status": "ok",
+      "lens": { "id": "vario-sonnar-35-70", "model": "Carl Zeiss Vario-Sonnar T* 3.5-5.6/35-70" },
+      "focal": 70, "fNumber": 5.6, "shutter": "X", "evThirds": 0, "flash": true,
+      "takenAt": "2026-12-05T22:03:47+01:00",
+      "gps": null,
+      "gpsStatus": "missing", "place": "Casa", "note": "Ritratto con TLA 200", "editedAt": null
+    },
+    {
+      "n": 5, "status": "blank",
+      "lens": { "id": "vario-sonnar-35-70", "model": "Carl Zeiss Vario-Sonnar T* 3.5-5.6/35-70" },
+      "focal": 70, "fNumber": 5.6, "shutter": "X", "evThirds": 0, "flash": true,
+      "takenAt": "2026-12-05T22:04:10+01:00",
+      "gps": null,
+      "gpsStatus": "missing", "place": null, "note": "Flash non partito, scatto a vuoto", "editedAt": null
+    }
+  ]
+}
