@@ -1,0 +1,7 @@
+{
+  "schema": "filmlog.mounts",
+  "catalogVersion": 1,
+  "mounts": [
+    { "id": "contax-g", "name": "Contax G", "format": "135", "notes": "Autofocus rangefinder mount, Kyocera/Contax, 1994-2005." }
+  ]
+}

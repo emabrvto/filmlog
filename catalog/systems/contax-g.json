@@ -1,0 +1,158 @@
+{
+  "schema": "filmlog.catalog",
+  "catalogVersion": 1,
+  "system": "contax-g",
+  "sources": {
+    "g2-manual": { "title": "Contax G2 instruction manual (Kyocera), specifications", "url": "https://www.cameramanuals.org/contax/contax_g2.pdf", "kind": "manual" },
+    "g1-spec": { "title": "Contax G1 specifications (Photon / Icon Publications)", "url": "https://www.iconpublications.com/photon/contax/g1.html", "kind": "press" },
+    "g1-faq": { "title": "Contax G1 FAQ (Allan's stuff)", "url": "https://allans-stuff.com/photography/contax-g1-faq/", "kind": "secondary" },
+    "zeiss-hologon-16": { "title": "ZEISS datasheet Hologon T* 8/16 (Contax G)", "url": "https://www.zeiss.es/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-hologon-816-en.pdf", "kind": "manufacturer" },
+    "zeiss-biogon-21": { "title": "ZEISS datasheet Biogon T* 2.8/21 (Contax G)", "url": "https://www.zeiss.es/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-biogon-2821-en.pdf", "kind": "manufacturer" },
+    "zeiss-biogon-28": { "title": "ZEISS datasheet Biogon T* 2.8/28 (Contax G)", "url": "https://www.zeiss.es/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-biogon-2828-en.pdf", "kind": "manufacturer" },
+    "zeiss-planar-35": { "title": "ZEISS datasheet Planar T* 2/35 (Contax G)", "url": "https://www.zeiss.de/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-planar-235-en.pdf", "kind": "manufacturer" },
+    "zeiss-planar-45": { "title": "ZEISS datasheet Planar T* 2/45 (Contax G)", "url": "https://www.zeiss.de/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-planar-245-en.pdf", "kind": "manufacturer" },
+    "zeiss-sonnar-90": { "title": "ZEISS datasheet Sonnar T* 2.8/90 (Contax G)", "url": "https://www.zeiss.es/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-sonnar-2890-en.pdf", "kind": "manufacturer" },
+    "zeiss-vario-sonnar-35-70": { "title": "ZEISS datasheet Vario-Sonnar T* 3.5-5.6/35-70 (Contax G)", "url": "https://www.zeiss.de/content/dam/consumer-products/downloads/historical-products/photography/contax-g/en/datasheet-zeiss-vario-sonnar-35563570-en.pdf", "kind": "manufacturer" }
+  },
+  "bodies": [
+    {
+      "id": "contax-g1",
+      "make": "Contax",
+      "model": "G1",
+      "type": "rangefinder-af",
+      "format": "135",
+      "mount": "contax-g",
+      "shutter": {
+        "manual": ["1", "1/2", "1/4", "1/8", "1/15", "1/30", "1/60", "1/125", "1/250", "1/500", "1/1000", "1/2000"],
+        "special": ["AE", "X", "B"],
+        "flashSync": "1/100",
+        "autoRange": ["16", "1/2000"]
+      },
+      "exposureCompensation": { "minThirds": -6, "maxThirds": 6 },
+      "status": "conflict",
+      "statusNote": "Manual range: 1 s to 1/2000 per period spec sheet (g1-spec); one secondary source says 16 s. Check against the original G1 manual.",
+      "sources": ["g1-spec", "g1-faq"]
+    },
+    {
+      "id": "contax-g2",
+      "make": "Contax",
+      "model": "G2",
+      "type": "rangefinder-af",
+      "format": "135",
+      "mount": "contax-g",
+      "shutter": {
+        "manual": ["4", "2", "1", "1/2", "1/4", "1/8", "1/15", "1/30", "1/60", "1/125", "1/250", "1/500", "1/1000", "1/2000", "1/4000"],
+        "special": ["AE", "X", "B"],
+        "flashSync": "1/200",
+        "autoRange": ["16", "1/6000"]
+      },
+      "exposureCompensation": { "minThirds": -6, "maxThirds": 6 },
+      "status": "verified",
+      "sources": ["g2-manual"]
+    }
+  ],
+  "lenses": [
+    {
+      "id": "contax-g-hologon-16-f8",
+      "make": "Carl Zeiss",
+      "name": "Hologon T* 16mm f/8",
+      "short": "16/8",
+      "exifLensModel": "Carl Zeiss Hologon T* 8/16",
+      "mount": "contax-g",
+      "focal": { "min": 16, "max": 16, "presets": [16] },
+      "maxAperture": [{ "focal": 16, "f": 8 }],
+      "minAperture": 8,
+      "apertureStep": "full",
+      "status": "verified",
+      "statusNote": "Fixed aperture f/8.",
+      "sources": ["zeiss-hologon-16"]
+    },
+    {
+      "id": "contax-g-biogon-21-f2.8",
+      "make": "Carl Zeiss",
+      "name": "Biogon T* 21mm f/2.8",
+      "short": "21/2.8",
+      "exifLensModel": "Carl Zeiss Biogon T* 2.8/21",
+      "mount": "contax-g",
+      "focal": { "min": 21, "max": 21, "presets": [21] },
+      "maxAperture": [{ "focal": 21, "f": 2.8 }],
+      "minAperture": 22,
+      "apertureStep": "full",
+      "bodyNotes": [{ "body": "contax-g1", "compatible": "partial", "note": "Needs a G1 with green label (or upgraded)." }],
+      "status": "verified",
+      "sources": ["zeiss-biogon-21", "g1-faq"]
+    },
+    {
+      "id": "contax-g-biogon-28-f2.8",
+      "make": "Carl Zeiss",
+      "name": "Biogon T* 28mm f/2.8",
+      "short": "28/2.8",
+      "exifLensModel": "Carl Zeiss Biogon T* 2.8/28",
+      "mount": "contax-g",
+      "focal": { "min": 28, "max": 28, "presets": [28] },
+      "maxAperture": [{ "focal": 28, "f": 2.8 }],
+      "minAperture": 22,
+      "apertureStep": "full",
+      "status": "verified",
+      "sources": ["zeiss-biogon-28"]
+    },
+    {
+      "id": "contax-g-planar-35-f2",
+      "make": "Carl Zeiss",
+      "name": "Planar T* 35mm f/2",
+      "short": "35/2",
+      "exifLensModel": "Carl Zeiss Planar T* 2/35",
+      "mount": "contax-g",
+      "focal": { "min": 35, "max": 35, "presets": [35] },
+      "maxAperture": [{ "focal": 35, "f": 2 }],
+      "minAperture": 16,
+      "apertureStep": "full",
+      "bodyNotes": [{ "body": "contax-g1", "compatible": "partial", "note": "Needs a G1 with green label (or upgraded)." }],
+      "status": "verified",
+      "sources": ["zeiss-planar-35", "g1-faq"]
+    },
+    {
+      "id": "contax-g-planar-45-f2",
+      "make": "Carl Zeiss",
+      "name": "Planar T* 45mm f/2",
+      "short": "45/2",
+      "exifLensModel": "Carl Zeiss Planar T* 2/45",
+      "mount": "contax-g",
+      "focal": { "min": 45, "max": 45, "presets": [45] },
+      "maxAperture": [{ "focal": 45, "f": 2 }],
+      "minAperture": 16,
+      "apertureStep": "full",
+      "status": "verified",
+      "sources": ["zeiss-planar-45"]
+    },
+    {
+      "id": "contax-g-sonnar-90-f2.8",
+      "make": "Carl Zeiss",
+      "name": "Sonnar T* 90mm f/2.8",
+      "short": "90/2.8",
+      "exifLensModel": "Carl Zeiss Sonnar T* 2.8/90",
+      "mount": "contax-g",
+      "focal": { "min": 90, "max": 90, "presets": [90] },
+      "maxAperture": [{ "focal": 90, "f": 2.8 }],
+      "minAperture": 22,
+      "apertureStep": "full",
+      "status": "verified",
+      "sources": ["zeiss-sonnar-90"]
+    },
+    {
+      "id": "contax-g-vario-sonnar-35-70",
+      "make": "Carl Zeiss",
+      "name": "Vario-Sonnar T* 35-70mm f/3.5-5.6",
+      "short": "35-70",
+      "exifLensModel": "Carl Zeiss Vario-Sonnar T* 3.5-5.6/35-70",
+      "mount": "contax-g",
+      "focal": { "min": 35, "max": 70, "presets": [35, 50, 70] },
+      "maxAperture": [{ "focal": 35, "f": 3.5 }, { "focal": 70, "f": 5.6 }],
+      "minAperture": 22,
+      "apertureStep": "full",
+      "bodyNotes": [{ "body": "contax-g1", "compatible": false, "note": "G1 lacks the extra contacts the zoom needs." }],
+      "status": "verified",
+      "sources": ["zeiss-vario-sonnar-35-70", "g1-faq"]
+    }
+  ]
+}

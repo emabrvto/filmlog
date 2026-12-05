@@ -66,3 +66,23 @@ La scala (stop interi, mezzi o terzi) è un'impostazione per lente. Entrambe le 
 | pellicola, sviluppo, luogo, note | XMP `Description` e keyword (es. `Kodak Portra 400`, `EI 800`, `Push +1`) |
 
 I frame `blank` non vengono abbinati a nessun file.
+
+## Catalogo attrezzatura (in costruzione)
+
+Un database di corpi e lenti da cui l'utente sceglie la propria attrezzatura. Corpi e lenti hanno **la stessa forma di `gear.json`**: scegliere un pezzo dal catalogo significa copiarlo nella propria borsa. Attrezzatura personalizzata = stesso formato, scritto dall'utente.
+
+- `catalog/mounts.json`: gli innesti (Contax G, Leica M, Nikon F…).
+- `catalog/systems/<innesto>.json`: un file per sistema, con corpi, lenti e fonti.
+- `schema/catalog.schema.json`: la struttura. `npm run catalog` la controlla.
+
+Campi in più rispetto a `gear.json`:
+
+| Campo | Note |
+|---|---|
+| `type`, `format` | tipo di corpo (slr, rangefinder, compact…) e formato (135, 120-6x6…) |
+| `mount: "fixed"` + `fixedLens` | compatte e corpi a ottica fissa |
+| `bodyNotes` | lenti non o parzialmente compatibili con un corpo (es. zoom G su G1) |
+| `status` | `verified` (fonte primaria: manuale o costruttore), `sourced` (solo fonti secondarie), `unverified`, `conflict` (fonti in disaccordo, spiegato in `statusNote`) |
+| `sources` | rimandi alle fonti del file, ognuna con titolo, link e tipo |
+
+Regola sulle fonti: i dati vengono da manuali e schede dei costruttori, citati. Siti e database di terzi (Wikipedia, camera-wiki, lens-db, lensfun) servono solo a controllare singoli valori, non si copiano in blocco (licenze e diritto sui database UE, per un prodotto in vendita).

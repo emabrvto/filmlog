@@ -22,6 +22,7 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - `schema/gear.json`: catalogo attrezzatura e scale diaframmi.
 - `schema/roll.schema.json`: JSON Schema del rullo (versione 1). Cambi incompatibili → `schemaVersion` 2 + migrazione.
 - `schema/examples/`: rulli di esempio.
+- `catalog/`: database di corpi e lenti per innesto (`mounts.json`, `systems/*.json`), stesso formato di `gear.json` + stato e fonti. Schema in `schema/catalog.schema.json`, controllo con `npm run catalog`. Mai copiare in blocco da database di terzi.
 - `shared/gear.js`: regole su lenti e diaframmi (apertura massima interpolata in stop, valori ammessi). Il writer Python dovrà replicarle: tenere i test allineati.
 - `tools/check-roll.mjs`: valida un rullo (struttura + regole attrezzatura).
 - `SCHEMA.md`: spiegazione in italiano dello schema e mappa campi → tag EXIF/XMP.

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://filmlog.local/schema/catalog.v1.json",
+  "title": "FilmLog gear catalog (one system)",
+  "description": "Catalogo di un sistema (un innesto): corpi, lenti e fonti. Corpi e lenti hanno la stessa forma di gear.json, piu stato e fonti.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "catalogVersion", "system", "sources", "bodies", "lenses"],
+  "properties": {
+    "schema": { "const": "filmlog.catalog" },
+    "catalogVersion": { "const": 1 },
+    "system": { "$ref": "#/$defs/id" },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "kind"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "kind": { "description": "manufacturer/manual = fonte primaria; press = scheda d'epoca; secondary = solo verifica incrociata.", "enum": ["manufacturer", "manual", "press", "secondary"] }
+        }
+      }
+    },
+    "bodies": { "type": "array", "items": { "$ref": "#/$defs/body" } },
+    "lenses": { "type": "array", "items": { "$ref": "#/$defs/lens" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+    "shutterValue": { "type": "string", "pattern": "^([0-9]+|1/[0-9]+)$" },
+    "status": {
+      "description": "verified = controllato su fonte primaria; sourced = solo fonti secondarie; unverified = da controllare; conflict = fonti in disaccordo (vedi statusNote).",
+      "enum": ["verified", "sourced", "unverified", "conflict"]
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["status", "sources"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "statusNote": { "type": "string" },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "years": { "type": "array", "items": { "type": "integer" }, "minItems": 1, "maxItems": 2 }
+      }
+    },
+    "lens": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/provenance" }],
+      "unevaluatedProperties": false,
+      "required": ["id", "make", "name", "short", "mount", "focal", "maxAperture", "minAperture", "apertureStep"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "make": { "type": "string" },
+        "name": { "type": "string" },
+        "short": { "type": "string" },
+        "exifLensModel": { "type": "string" },
+        "mount": { "anyOf": [{ "$ref": "#/$defs/id" }, { "const": "fixed" }] },
+        "focal": {
+          "type": "object", "additionalProperties": false, "required": ["min", "max", "presets"],
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" }, "presets": { "type": "array", "items": { "type": "number" }, "minItems": 1 } }
+        },
+        "maxAperture": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "object", "additionalProperties": false, "required": ["focal", "f"], "properties": { "focal": { "type": "number" }, "f": { "type": "number" } } }
+        },
+        "minAperture": { "type": "number" },
+        "apertureStep": { "enum": ["full", "half", "third"] },
+        "bodyNotes": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["body", "compatible"],
+            "properties": { "body": { "$ref": "#/$defs/id" }, "compatible": { "enum": [true, false, "partial"] }, "note": { "type": "string" } }
+          }
+        },
+        "status": true, "statusNote": true, "sources": true, "years": true
+      }
+    },
+    "body": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/provenance" }],
+      "unevaluatedProperties": false,
+      "required": ["id", "make", "model", "type", "format", "mount", "shutter"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "type": { "enum": ["slr", "rangefinder", "rangefinder-af", "compact", "tlr", "viewfinder", "medium-slr", "medium-rangefinder"] },
+        "format": { "enum": ["135", "120-645", "120-6x6", "120-6x7", "120-6x9", "half-frame", "aps", "110"] },
+        "mount": { "anyOf": [{ "$ref": "#/$defs/id" }, { "const": "fixed" }] },
+        "fixedLens": { "$ref": "#/$defs/lens", "description": "Solo per compatte e corpi a ottica fissa (mount = fixed)." },
+        "shutter": {
+          "type": "object", "additionalProperties": false, "required": ["manual", "special"],
+          "properties": {
+            "manual": { "type": "array", "items": { "$ref": "#/$defs/shutterValue" } },
+            "special": { "type": "array", "items": { "enum": ["AE", "P", "S", "X", "B", "T"] } },
+            "flashSync": { "$ref": "#/$defs/shutterValue" },
+            "autoRange": { "type": "array", "items": { "$ref": "#/$defs/shutterValue" }, "minItems": 2, "maxItems": 2 }
+          }
+        },
+        "exposureCompensation": {
+          "type": "object", "additionalProperties": false, "required": ["minThirds", "maxThirds"],
+          "properties": { "minThirds": { "type": "integer" }, "maxThirds": { "type": "integer" } }
+        },
+        "status": true, "statusNote": true, "sources": true, "years": true
+      }
+    }
+  }
+}
