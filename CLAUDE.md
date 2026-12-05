@@ -48,4 +48,4 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 
 ## Dove vive il codice
 GitHub privato `emabrvto/filmlog`, branch `main`. Copia dei file anche in `/mnt/project-files/filmlog/`.
-Vercel: team BRVTO. Da questa sessione il connettore Vercel non può creare progetti (403): l'import del repo va fatto da Ema su vercel.com/new.
+Vercel: progetto `filmlog` nel team BRVTO, collegato a GitHub (push su main = deploy). Produzione: https://filmlog-ecru.vercel.app. Il connettore Vercel di Claude non crea progetti (403); il Mac di Ema ha Node + Vercel CLI autenticata, codice in ~/Developer/filmlog.
