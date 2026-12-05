@@ -32,7 +32,7 @@
       "focal": { "min": 35, "max": 35, "presets": [35] },
       "maxAperture": [{ "focal": 35, "f": 2 }],
       "minAperture": 16,
-      "apertureStep": "half"
+      "apertureStep": "full"
     },
     {
       "id": "vario-sonnar-35-70",
@@ -44,7 +44,7 @@
       "focal": { "min": 35, "max": 70, "presets": [35, 50, 70] },
       "maxAperture": [{ "focal": 35, "f": 3.5 }, { "focal": 70, "f": 5.6 }],
       "minAperture": 22,
-      "apertureStep": "half"
+      "apertureStep": "full"
     }
   ],
   "flashes": [

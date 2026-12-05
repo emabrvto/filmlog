@@ -47,7 +47,7 @@ Calcolati dai dati del catalogo, mai scritti a mano. Il primo valore è sempre "
 - **Planar 35/2**: f/2 … f/16.
 - **Vario-Sonnar 35-70**: a 35mm da f/3.5, a 70mm da f/5.6, in mezzo interpolato (a 50mm da f/4.3), fino a f/22.
 
-La scala (stop interi, mezzi o terzi) è un'impostazione per lente. Ora è a **mezzi stop**, in attesa della tua conferma.
+La scala (stop interi, mezzi o terzi) è un'impostazione per lente. Entrambe le lenti sono a **stop interi** (confermato da Ema).
 
 ## Dove finisce ogni dato nel file scansione (da verificare in Capture One, tappa 4)
 

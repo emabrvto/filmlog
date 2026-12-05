@@ -38,7 +38,8 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - 2026-12-05: GPS con `gpsStatus` (ok/stale/missing). Il logger terrà il GPS acceso e userà l'ultima posizione buona, senza mai bloccare il salvataggio.
 - 2026-12-05: writer senza copie dei TIFF (troppo pesanti). Backup dei metadati e verifica che l'impronta dei pixel resti identica.
 - 2026-12-05: rinomina solo prima dell'import in Capture One (dopo romperebbe i collegamenti).
-- Diaframmi a mezzi stop per entrambe le lenti: **da confermare con Ema**.
+- 2026-12-05: diaframmi a stop interi per entrambe le lenti (confermato da Ema). App in inglese, risposte a Ema in italiano.
+- 2026-12-05: riferimento grafico scelto da Ema: packaging storico Contax/Zeiss (blu notte, numeri a contorno doppio arancio/giallo, sans geometrica spaziata, dettagli rossi). Ispirarsi senza riprodurre loghi o marchi.
 
 ## Dove vive il codice
-Repository git locale nel workspace del progetto, con copia in `/mnt/project-files/filmlog/`. Il remoto GitHub privato non è ancora creato: da qui non è stato possibile crearlo.
+GitHub privato `emabrvto/filmlog`, branch `main`. Copia dei file anche in `/mnt/project-files/filmlog/`.
