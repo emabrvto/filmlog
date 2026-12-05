@@ -136,15 +136,14 @@ function render(bump = false) {
 
   $('roll').innerHTML = `<b>${roll.id.slice(-3)}</b> &nbsp;${esc(roll.film.name)}<br>EI ${roll.ei}${roll.development.mode !== 'normal' ? ` · ${roll.development.mode} ${roll.development.stops > 0 ? '+' : ''}${roll.development.stops}` : ''}`;
 
-  const txt = String(n);
-  $('num').innerHTML = ['l1', 'l2', 'l3', 'l4'].map((c) => `<text class="${c}" x="6" y="256">${txt}</text>`).join('');
+  drawNumber(n);
   if (bump) { const s = $('num'); s.classList.remove('bump'); void s.getBoundingClientRect(); s.classList.add('bump'); }
   $('of').innerHTML = n > exp ? `<b>+${n - exp}</b>over ${exp}` : `<b>${exp - n + 1}</b>left`;
 
   const p = roll.frames.at(-1);
   $('prev').innerHTML = p
-    ? `<span><b>${p.n}</b></span>${p.status !== 'ok' ? `<span>${p.status}</span>` : `<span>${p.focal}mm</span><span>f/${p.fNumber}</span><span>${fmtShutter(p.shutter)}</span><span>${formatEv(p.evThirds)}</span>`}<span>${p.takenAt.slice(11, 16)}</span>`
-    : '<span>First frame</span>';
+    ? `<b>${p.n}</b>&ensp;${p.status !== 'ok' ? p.status : `${p.focal}mm&ensp;f/${p.fNumber}&ensp;${fmtShutter(p.shutter)}`}&ensp;${p.takenAt.slice(11, 16)}`
+    : 'First frame';
 
   const many = gear.lenses.length > 1;
   const [series, spec] = splitLensName(lens.name);
@@ -170,6 +169,23 @@ function splitLensName(name) {
   const spec = name.slice(i).replace(/ f\//, ' F').replace('-', '–');
   return [name.slice(0, i).trim(), /–/.test(spec) ? spec.replace(/ F.*/, '') : spec]; // zoom: solo l'escursione
 }
+
+// Numero del frame "tagliato" come sulle scatole: esce dal bordo destro e dal fondo.
+// Il riquadro è misurato in pixel, così il taglio resta uguale su ogni iPhone.
+function drawNumber(n) {
+  const box = $('crop').getBoundingClientRect();
+  const W = Math.round(box.width), H = Math.round(box.height);
+  if (!W || !H) return;
+  const fs = Math.min(H * 1.32, W * 1.05);
+  const x = W + fs * 0.07;       // esce a destra
+  const y = H + fs * 0.1;        // il fondo è tagliato dal filetto
+  const svg = $('num');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const k = fs / 330;            // spessori delle linee proporzionali alla cifra
+  svg.style.setProperty('--k', k);
+  svg.innerHTML = ['l1', 'l2', 'l3', 'l4'].map((c) => `<text class="${c}" x="${x}" y="${y}" text-anchor="end" font-size="${fs}">${n}</text>`).join('');
+}
+addEventListener('resize', () => drawNumber(nextN()));
 
 function tile(id, html, { off = false, fixed = false } = {}) {
   const el = $(id);

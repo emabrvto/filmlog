@@ -44,7 +44,7 @@ Strumenti personali di Ema per la Contax G2 (35mm, nessun dato di scatto):
 - 2026-12-05: diaframmi a stop interi per entrambe le lenti (confermato da Ema). App in inglese, risposte a Ema in italiano.
 - 2026-12-05: riferimento grafico scelto da Ema: packaging storico Contax/Zeiss (blu notte, numeri a contorno doppio arancio/giallo, sans geometrica spaziata, dettagli rossi). Ispirarsi senza riprodurre loghi o marchi.
 
-- 2026-12-05: colore caldo solo per numero del frame e tasto Shot; etichette in rosso piccolo. Modalità notte rosso su nero. Lente con 2 opzioni: un tap la cambia.
+- 2026-12-05: numero del frame "tagliato" come sulle scatole (esce a destra e sul fondo; Ema lo ha chiesto). Colore caldo solo per numero del frame e tasto Shot; etichette in rosso piccolo. Modalità notte rosso su nero. Lente con 2 opzioni: un tap la cambia.
 
 ## Dove vive il codice
 GitHub privato `emabrvto/filmlog`, branch `main`. Copia dei file anche in `/mnt/project-files/filmlog/`.
